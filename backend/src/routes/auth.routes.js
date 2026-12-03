@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const c = require('../controllers/auth.controller');
+const { authenticate, upload } = require('../middleware/auth');
+r.post('/register', upload.single('photo'), c.register);
+r.post('/login', c.login);
+r.post('/refresh', c.refresh);
+r.post('/logout', c.logout);
+r.post('/change-password', authenticate, c.changePassword);
+r.get('/me', authenticate, c.me);
+module.exports = r;
